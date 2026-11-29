@@ -18,35 +18,43 @@
 .p-card{display:flex;flex-direction:column;background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft)}.p-media{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:#fff;padding:10px}.p-media img{width:100%;height:100%;object-fit:contain}.p-body{display:flex;flex-direction:column;gap:6px;padding:16px;flex:1}.p-cat{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--gold)}.p-body h3{font-size:0.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.p-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}.p-desc{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hero{padding:64px 0;background:radial-gradient(900px 420px at 88% -10%,rgba(228,114,143,.20),transparent 70%),var(--cream)}.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.hero h1{font-size:clamp(2.3rem,5vw,4rem);margin-bottom:20px}.hero h1 em{color:var(--rose);font-style:italic}.hero .lead{font-size:1.1rem;color:var(--muted);margin-bottom:30px}
 
-/* --- NAYA UPDATED DASHBOARD DESIGN --- */
+/* --- Aapka Purana Beautiful Dashboard Design --- */
 .art-main {
     width: 100%; 
     max-width: 380px; 
-    aspect-ratio: 4/5; /* 9:16 se thoda chota, perfect tall size */
+    aspect-ratio: 4/5;
     border-radius: 24px; 
     overflow: hidden; 
     margin: 0 auto; 
     box-shadow: 0 25px 50px -12px rgba(120,50,80,0.25); 
     position: relative; 
-    background: linear-gradient(145deg, #ffffff, #fdfaf6); /* Premium background */
-    border: 1px solid rgba(199,167,106,0.3); /* Elegant Gold Border */
-    padding: 10px; /* Space around image */
-    animation: floaty 6s ease-in-out infinite; /* Halka sa upar neeche hone wala effect */
+    background: linear-gradient(145deg, #ffffff, #fdfaf6);
+    border: 1px solid rgba(199,167,106,0.3);
+    padding: 10px;
+    animation: floaty 6s ease-in-out infinite;
 }
 @keyframes floaty {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
 }
-.art-main img {
+
+/* NAYA: Double Image Slider CSS */
+.hero-slide {
     width: 100%; 
     height: 100%; 
-    object-fit: contain; /* YEH SABSE ZAROORI HAI: Isse poori image nazar aayegi */
-    transition: opacity 0.5s ease-in-out; 
+    object-fit: contain; 
+    transition: opacity 1s ease-in-out; /* Smooth fade transition */
     position: absolute; 
     top: 0; 
     left: 0;
-    padding: 15px; /* Image ko border se chipakne se bachata hai */
+    padding: 15px; 
     border-radius: 24px;
+    opacity: 0; /* Default hidden */
+    z-index: 2;
+}
+.hero-slide.active {
+    opacity: 1; /* Active image show */
+    z-index: 3;
 }
 /* -------------------------------------- */
 
@@ -225,26 +233,47 @@ function changePage(page) {
     }
 }
 
+// NAYA SMOOTH SLIDER FUNCTION (Atakna khatam)
 function startHeroSlider() {
     if (HERO_SLIDER_INTERVAL) clearInterval(HERO_SLIDER_INTERVAL);
-    const sliderImg = document.getElementById('hero-slider-img');
-    if (!sliderImg) return;
+    
+    const img1 = document.getElementById('hero-img-1');
+    const img2 = document.getElementById('hero-img-2');
+    if (!img1 || !img2) return;
 
     let images = [];
     if (SETTINGS.hero_image) images.push(SETTINGS.hero_image);
     PRODUCTS.forEach(p => { if(p.image && !images.includes(p.image)) images.push(p.image); });
 
-    if (images.length > 1) {
-        let currentIndex = 0;
-        HERO_SLIDER_INTERVAL = setInterval(() => {
-            sliderImg.style.opacity = 0;
-            setTimeout(() => {
-                currentIndex = (currentIndex + 1) % images.length;
-                sliderImg.src = images[currentIndex];
-                sliderImg.style.opacity = 1;
-            }, 500);
-        }, 2000); 
-    }
+    if (images.length === 0) images.push("https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80");
+
+    // Preload all images into browser cache so they don't stutter when fading
+    images.forEach(src => { const img = new Image(); img.src = src; });
+
+    img1.src = images[0];
+    img1.classList.add('active');
+    
+    if (images.length <= 1) return;
+
+    let currentIndex = 0;
+    let isImg1Active = true;
+
+    HERO_SLIDER_INTERVAL = setInterval(() => {
+        currentIndex = (currentIndex + 1) % images.length;
+        const nextSrc = images[currentIndex];
+
+        if (isImg1Active) {
+            img2.src = nextSrc;
+            img2.classList.add('active');
+            img1.classList.remove('active');
+        } else {
+            img1.src = nextSrc;
+            img1.classList.add('active');
+            img2.classList.remove('active');
+        }
+        isImg1Active = !isImg1Active;
+        
+    }, 3000); // 3 seconds rotation time
 }
 
 function viewHome(){
@@ -261,7 +290,9 @@ function viewHome(){
         <a href="#/best-sellers" style="display:inline-block;background:var(--rose);color:#fff;padding:14px 30px;border-radius:999px;font-weight:bold;">Shop Best Picks</a>
       </div>
       <div class="art-main">
-        <img id="hero-slider-img" src="${SETTINGS.hero_image ? SETTINGS.hero_image : defaultHero}" alt="Beauty Products">
+        <!-- Yahan 2 images add ki hain jo smooth rotate hongi -->
+        <img id="hero-img-1" class="hero-slide active" src="${SETTINGS.hero_image ? SETTINGS.hero_image : defaultHero}" alt="Beauty Products">
+        <img id="hero-img-2" class="hero-slide" src="" alt="Beauty Products">
       </div>
     </div>
   </section>
