@@ -17,8 +17,39 @@
 .btn-amazon{display:flex;width:100%;align-items:center;justify-content:center;margin-top:10px;padding:10px;border-radius:999px;background:linear-gradient(100deg,var(--rose),var(--rose-bright));color:#fff;font-weight:800;font-size:12px}.grid{display:grid;gap:20px}.grid-4{grid-template-columns:repeat(4,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}
 .p-card{display:flex;flex-direction:column;background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft)}.p-media{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:#fff;padding:10px}.p-media img{width:100%;height:100%;object-fit:contain}.p-body{display:flex;flex-direction:column;gap:6px;padding:16px;flex:1}.p-cat{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--gold)}.p-body h3{font-size:0.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.p-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}.p-desc{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hero{padding:64px 0;background:radial-gradient(900px 420px at 88% -10%,rgba(228,114,143,.20),transparent 70%),var(--cream)}.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.hero h1{font-size:clamp(2.3rem,5vw,4rem);margin-bottom:20px}.hero h1 em{color:var(--rose);font-style:italic}.hero .lead{font-size:1.1rem;color:var(--muted);margin-bottom:30px}
-.art-main{width:100%;max-width:400px;aspect-ratio:1/1;border-radius:34px;overflow:hidden;margin:0 auto;box-shadow:0 20px 40px -20px rgba(120,50,80,0.5);position:relative;background:#fff}
-.art-main img{width:100%;height:100%;object-fit:cover;transition:opacity 0.5s ease-in-out;position:absolute;top:0;left:0}
+
+/* --- NAYA UPDATED DASHBOARD DESIGN --- */
+.art-main {
+    width: 100%; 
+    max-width: 380px; 
+    aspect-ratio: 4/5; /* 9:16 se thoda chota, perfect tall size */
+    border-radius: 24px; 
+    overflow: hidden; 
+    margin: 0 auto; 
+    box-shadow: 0 25px 50px -12px rgba(120,50,80,0.25); 
+    position: relative; 
+    background: linear-gradient(145deg, #ffffff, #fdfaf6); /* Premium background */
+    border: 1px solid rgba(199,167,106,0.3); /* Elegant Gold Border */
+    padding: 10px; /* Space around image */
+    animation: floaty 6s ease-in-out infinite; /* Halka sa upar neeche hone wala effect */
+}
+@keyframes floaty {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.art-main img {
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; /* YEH SABSE ZAROORI HAI: Isse poori image nazar aayegi */
+    transition: opacity 0.5s ease-in-out; 
+    position: absolute; 
+    top: 0; 
+    left: 0;
+    padding: 15px; /* Image ko border se chipakne se bachata hai */
+    border-radius: 24px;
+}
+/* -------------------------------------- */
+
 .search-container{max-width:600px;margin:0 auto 40px;position:relative}.search-input{width:100%;padding:16px 20px 16px 50px;border-radius:999px;border:1px solid var(--line);font-size:16px;box-shadow:var(--shadow-soft);outline:none}.search-input:focus{border-color:var(--rose)}.search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:var(--muted)}
 .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.testimonial-card{background:#fff;padding:30px;border-radius:var(--radius);box-shadow:var(--shadow-soft);text-align:center}.stars{color:var(--gold);font-size:16px;margin-bottom:15px}.testimonial-card p{font-size:14.5px;font-style:italic;margin-bottom:20px}.testimonial-card strong{font-size:14px;display:block}.testimonial-card small{color:var(--gold);font-size:11px;text-transform:uppercase}
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -55,7 +86,7 @@
 .sp-btn { display: inline-flex; width: 100%; padding: 18px; font-size: 1.1rem; border-radius: 999px; text-decoration: none; }
 @media(max-width:768px){ .single-product-container { grid-template-columns: 1fr; padding: 20px; } }
 
-@media(max-width:1000px){.grid-4{grid-template-columns:repeat(3,1fr)}.hero-inner{grid-template-columns:1fr}.art-main{max-width:300px}.cat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.grid-4{grid-template-columns:repeat(3,1fr)}.hero-inner{grid-template-columns:1fr}.art-main{max-width:320px}.cat-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:768px){.grid-4,.grid-3,.testimonial-grid,.cat-grid{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}.footer-inner{grid-template-columns:1fr}}
 @media(max-width:640px){.grid-4,.grid-3,.testimonial-grid,.cat-grid{grid-template-columns:1fr}}
 </style>
@@ -125,7 +156,6 @@ const ITEMS_PER_PAGE = 16;
 const DEFAULT_PRODUCT_IMG = "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80";
 const searchSvg = `<svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`;
 
-// Card mein clickable link add kiya (taake log product page par ja saken)
 function productCard(p) {
   const slug = encodeURIComponent(p.name.toLowerCase().replace(/ /g, '-'));
   return `<article class="p-card">
@@ -298,7 +328,6 @@ function viewHome(){
   </section>`;
 }
 
-// NAYA: SINGLE PRODUCT VIEW (Sirf 1 product dikhane ke liye)
 function viewSingleProduct(slug) {
   const productName = decodeURIComponent(slug).replace(/-/g, ' ').toLowerCase();
   const product = PRODUCTS.find(p => p.name.toLowerCase() === productName || p.name.toLowerCase().replace(/ /g, '-') === decodeURIComponent(slug).toLowerCase());
@@ -348,13 +377,10 @@ function router(){
   else if(raw === 'about') html = viewAbout();
   else if(raw === 'privacy') html = viewPrivacy();
   else if(raw === 'blog') html = `<section class="page-head"><h1>The Blog</h1></section><section class="section"><div class="container"><div class="grid grid-3">${POSTS.map(p => `<div class="blog-card"><div class="blog-img"><img src="${p.image}"></div><div class="blog-body"><h3>${p.title}</h3><p>${p.excerpt}</p></div></div>`).join('')}</div></div></section>`;
-  
-  // NAYA: Single product routing handle kiya
   else if(raw.startsWith('product/')) {
       const slug = raw.split('/')[1];
       html = viewSingleProduct(slug);
   }
-  
   else html = viewHome();
   
   document.getElementById('app').innerHTML = html;
