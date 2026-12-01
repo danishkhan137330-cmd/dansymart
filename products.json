@@ -109,6 +109,13 @@
       "price": "21",
       "image": "/images/OUAI Detox Shampoo Beauty Campaign.png",
       "link": "https://link.amazon/B0glMiKaL"
+    },
+    {
+      "name": "La Roche-Posay Cicaplast Baume B5+ for Irritated Sensitive Skin, 100ml",
+      "description": "Ultra Repair Multi-Purpose Soothing Balm, Skin Barrier Repair Formula with Panthenol, Madecassoside, & Prebiotic Tribioma",
+      "price": "14.91",
+      "image": "/images/Cicaplast Baume B5 Soothing Skincare Ad.png",
+      "link": "https://link.amazon/B0hwQDh4l"
     }
   ]
 }
