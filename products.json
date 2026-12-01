@@ -123,6 +123,20 @@
       "price": "18",
       "image": "/images/Radiant Pink Eye Patch Glow.png",
       "link": "https://link.amazon/B0eVHNCW7"
+    },
+    {
+      "name": "medicube Toner Pads Zero Pore Pad 2.0 for Exfoliation and Pore Care",
+      "description": "Dual-Textured Facial Pad with 4.5% AHA Lactic Acid, 0.45% BHA Salicylic Acid - For All, Korean Skin Care, 70 Pads, 1 Pack",
+      "price": "19.70",
+      "image": "/images/Medicube Zero Pore Pad Skincare Ad.png",
+      "link": "https://link.amazon/B014Vn7fu"
+    },
+    {
+      "name": "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant",
+      "description": "Facial Exfoliating Peeling with Salicylic Acid - For a Smooth, Even Tone & a Healthy Glow - Combination & Oily Skin",
+      "price": "36",
+      "image": "/images/Paula’s Choice Exfoliant Skincare Spotlight.png",
+      "link": "https://link.amazon/B0enlGXvH"
     }
   ]
 }
