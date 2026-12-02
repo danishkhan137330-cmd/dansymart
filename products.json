@@ -151,6 +151,13 @@
       "price": "38.98",
       "image": "/images/Kérastase Genesis Serum Beauty Ad.png",
       "link": "https://link.amazon/B0j7Git21"
+    },
+    {
+      "name": "ELEMIS Pro-Collagen Marine Cream -Anti-Wrinkle Face Moisturiser, Hydrating Day Cream, 50ml",
+      "description": "A timeless classic, this anti-wrinkle cream nourishes and protects. Clinically proven to reduce signs of ageing, it’s the everyday staple that won’t let you down.",
+      "price": "75",
+      "image": "/images/ELEMIS Marine Cream Aqua Spa Ad.png",
+      "link": "https://link.amazon/B01iyqyIJ"
     }
   ]
 }
