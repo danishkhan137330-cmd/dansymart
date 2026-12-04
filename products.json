@@ -207,6 +207,20 @@
       "price": "15",
       "image": "/images/Gemini_Generated_Image_g853tlg853tlg853.png",
       "link": "https://link.amazon/B0aVZsDcI"
+    },
+    {
+      "name": "e.l.f. SKIN Hydrated Ever After Skincare Mini Kit, Cleanser, Makeup Remover, Moisturiser ",
+      "description": "A COMPLETE HYDRATION REGIME: This skincare kit has all of your favourite Holy Hydration necessities- a Holy Hydration! Daily Cleanser, Holy Hydration! Makeup Melting Cleansing Balm, Hydrating Booster Drops, Holy Hydration! Face Cream & Eye Cream.",
+      "price": "20.69",
+      "image": "/images/e.l.f. Holy Hydration Mini Kit.png",
+      "link": "https://link.amazon/B04ufiBbr"
+    },
+    {
+      "name": "L'OCCITANE - Body Care and Hair Care Travel Collection Giftset",
+      "description": "Intense Repair Shampoo & Conditioner, Almond Shower Oil and Shea Body Lotion - Repairing and nourishing - Made in France",
+      "price": "29.75",
+      "image": "/images/L’Occitane Provence Travel Essentials.png",
+      "link": "https://link.amazon/B0bjg9VJR"
     }
   ]
 }
