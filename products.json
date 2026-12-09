@@ -321,6 +321,20 @@
       "price": "11.61",
       "image": "/images/Revlon Uniq One Luxury Vanity Display.png",
       "link": "https://link.amazon/B03yEMJsf"
+    },
+    {
+      "name": "COSRX Advanced Snail 96 Mucin Power Essence 100ml, Skin Repair Serum",
+      "description": "Snail Secretion Filtrate 96% Soothing Essence, Korean Skincare, Cruelty Free, Paraben Free, Alcohol Free",
+      "price": "10",
+      "image": "/images/COSRX Snail Essence Glow Ad.webp",
+      "link": "https://link.amazon/B0jlaAHEz"
+    },
+    {
+      "name": "d'alba Piedmont Italian White Truffle First Spray Serum (100ml)",
+      "description": "Vegan Skin Care, Hydrating Face Mist, All-in-One Mist, Non-Comedogenic, Korean Skin Care",
+      "price": "12.75",
+      "image": "/images/d’Alba First Spray Serum Ad.webp",
+      "link": "https://link.amazon/B08bfCtRH"
     }
   ]
 }
