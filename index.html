@@ -7,7 +7,6 @@
 
 <!-- PINTEREST VERIFICATION CODE -->
 <meta name="p:domain_verify" content="bd0769ee893c0915a77c5305ffc00ffd"/>
-
 <!-- GOOGLE SEARCH CONSOLE VERIFICATION CODE -->
 <meta name="google-site-verification" content="mzAVAjB8m34KXDitY6h2vnibRDCUTljDUag_Xj2Xz2M" />
 
@@ -25,23 +24,10 @@
 .p-card{display:flex;flex-direction:column;background:var(--white);border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-soft)}.p-media{position:relative;aspect-ratio:1/1;display:grid;place-items:center;background:#fff;padding:10px}.p-media img{width:100%;height:100%;object-fit:contain}.p-body{display:flex;flex-direction:column;gap:6px;padding:16px;flex:1}.p-cat{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--gold)}.p-body h3{font-size:0.95rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.p-price{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}.p-desc{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hero{padding:64px 0;background:radial-gradient(900px 420px at 88% -10%,rgba(228,114,143,.20),transparent 70%),var(--cream)}.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}.hero h1{font-size:clamp(2.3rem,5vw,4rem);margin-bottom:20px}.hero h1 em{color:var(--rose);font-style:italic}.hero .lead{font-size:1.1rem;color:var(--muted);margin-bottom:30px}
 
-.art-main {
-    width: 100%; max-width: 380px; aspect-ratio: 4/5;
-    border-radius: 24px; overflow: hidden; margin: 0 auto; 
-    box-shadow: 0 25px 50px -12px rgba(120,50,80,0.25); position: relative; 
-    background: linear-gradient(145deg, #ffffff, #fdfaf6);
-    border: 1px solid rgba(199,167,106,0.3); padding: 10px;
-    animation: floaty 6s ease-in-out infinite;
-}
+.art-main {width: 100%; max-width: 380px; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; margin: 0 auto; box-shadow: 0 25px 50px -12px rgba(120,50,80,0.25); position: relative; background: linear-gradient(145deg, #ffffff, #fdfaf6); border: 1px solid rgba(199,167,106,0.3); padding: 10px; animation: floaty 6s ease-in-out infinite;}
 @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
-.hero-slide {
-    width: 100%; height: 100%; object-fit: contain; 
-    transition: opacity 1s ease-in-out;
-    position: absolute; top: 0; left: 0;
-    padding: 15px; border-radius: 24px;
-    opacity: 0; z-index: 2;
-}
+.hero-slide { width: 100%; height: 100%; object-fit: contain; transition: opacity 1s ease-in-out; position: absolute; top: 0; left: 0; padding: 15px; border-radius: 24px; opacity: 0; z-index: 2;}
 .hero-slide.active { opacity: 1; z-index: 3; }
 
 .search-container{max-width:600px;margin:0 auto 40px;position:relative}.search-input{width:100%;padding:16px 20px 16px 50px;border-radius:999px;border:1px solid var(--line);font-size:16px;box-shadow:var(--shadow-soft);outline:none}.search-input:focus{border-color:var(--rose)}.search-icon{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:var(--muted)}
@@ -55,15 +41,24 @@
 .cat-content h3{font-size:1.3rem;margin-bottom:5px}
 .cat-content p{font-size:13px;color:#ddd;margin-bottom:10px}
 .cat-content span{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--gold)}
-.blog-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-soft);text-decoration:none;color:var(--ink)}
+.blog-card{display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow-soft);text-decoration:none;color:var(--ink); transition: transform 0.3s;}
+.blog-card:hover { transform: translateY(-5px); }
 .blog-img{aspect-ratio:16/9;overflow:hidden}
 .blog-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease}
 .blog-card:hover .blog-img img{transform:scale(1.05)}
 .blog-body{padding:24px;display:flex;flex-direction:column;gap:10px}
+
+/* BLOG SINGLE VIEW STYLES */
+.single-blog-container { max-width: 800px; margin: 0 auto; background: #fff; padding: 40px; border-radius: var(--radius); box-shadow: var(--shadow-soft); }
+.sb-image { width: 100%; border-radius: 16px; margin-bottom: 30px; }
+.sb-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 15px; line-height: 1.2; }
+.sb-meta { color: var(--gold); font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 30px; display: block;}
+.sb-content { font-size: 1.1rem; line-height: 1.8; color: #333; white-space: pre-wrap; }
+@media(max-width:768px){ .single-blog-container { padding: 20px; } .sb-title { font-size: 1.8rem; } }
+
 .site-footer{background:#221C1F;color:#DED5DA;padding:56px 0 0}.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:38px;padding-bottom:40px}.footer-brand .logo{color:#fff;margin-bottom:12px}.footer-col h4{color:var(--gold);font-size:12px;text-transform:uppercase;margin-bottom:14px}.footer-col a{display:block;font-size:13.8px;padding:5px 0;color:#C7BDC3}.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;text-align:center;font-size:12px;color:#9A8F96}
 .page-head{padding:56px 0;background:var(--cream);text-align:center}.prose{max-width:740px;margin:0 auto;font-size:1.05rem;line-height:1.8}.prose h1{margin-bottom:20px}
 
-/* PAGINATION STYLES */
 .pagination { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 50px; flex-wrap: wrap; }
 .page-btn { padding: 10px 16px; border: 1px solid var(--line); background: #fff; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--ink); transition: all 0.2s; box-shadow: var(--shadow-soft); text-decoration: none; }
 .page-btn:hover:not(:disabled):not(.active) { background: var(--rose-soft); color: var(--rose); border-color: var(--rose); }
@@ -142,7 +137,6 @@ let SETTINGS = { hero_heading: "Discover Your Beauty Essentials", hero_subheadin
 let PRIVACY = { title: "Privacy Policy", content: "Loading..." };
 let SEARCH_QUERY = "";
 let HERO_SLIDER_INTERVAL = null;
-
 let CURRENT_PAGE = 1;
 const ITEMS_PER_PAGE = 16; 
 
@@ -179,19 +173,13 @@ function getPaginatedProducts(filteredProducts) {
     return filteredProducts.slice(startIndex, endIndex);
 }
 
-// NAYA: Pagination ab links (<a>) use karega taake URL update ho
 function renderPagination(totalItems, basePath) {
     const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
     if (totalPages <= 1) return ''; 
 
     let html = `<div class="pagination">`;
-
-    // Previous Button
-    if (CURRENT_PAGE > 1) {
-        html += `<a href="#/${basePath}/${CURRENT_PAGE - 1}" class="page-btn">Previous</a>`;
-    } else {
-        html += `<button class="page-btn" disabled>Previous</button>`;
-    }
+    if (CURRENT_PAGE > 1) html += `<a href="#/${basePath}/${CURRENT_PAGE - 1}" class="page-btn">Previous</a>`;
+    else html += `<button class="page-btn" disabled>Previous</button>`;
 
     let startPage = Math.max(1, CURRENT_PAGE - 2);
     let endPage = Math.min(totalPages, startPage + 4);
@@ -201,69 +189,39 @@ function renderPagination(totalItems, basePath) {
         html += `<a href="#/${basePath}/1" class="page-btn">1</a>`;
         if (startPage > 2) html += `<span style="color:var(--muted);">...</span>`;
     }
-
     for (let i = startPage; i <= endPage; i++) {
-        if (i === CURRENT_PAGE) {
-            html += `<button class="page-btn active">${i}</button>`;
-        } else {
-            html += `<a href="#/${basePath}/${i}" class="page-btn">${i}</a>`;
-        }
+        if (i === CURRENT_PAGE) html += `<button class="page-btn active">${i}</button>`;
+        else html += `<a href="#/${basePath}/${i}" class="page-btn">${i}</a>`;
     }
-
     if (endPage < totalPages) {
         if (endPage < totalPages - 1) html += `<span style="color:var(--muted);">...</span>`;
         html += `<a href="#/${basePath}/${totalPages}" class="page-btn">${totalPages}</a>`;
     }
-
-    // Next Button
-    if (CURRENT_PAGE < totalPages) {
-        html += `<a href="#/${basePath}/${CURRENT_PAGE + 1}" class="page-btn">Next</a>`;
-    } else {
-        html += `<button class="page-btn" disabled>Next</button>`;
-    }
-
+    if (CURRENT_PAGE < totalPages) html += `<a href="#/${basePath}/${CURRENT_PAGE + 1}" class="page-btn">Next</a>`;
+    else html += `<button class="page-btn" disabled>Next</button>`;
     html += `</div>`;
     return html;
 }
 
 function startHeroSlider() {
     if (HERO_SLIDER_INTERVAL) clearInterval(HERO_SLIDER_INTERVAL);
-    
     const img1 = document.getElementById('hero-img-1');
     const img2 = document.getElementById('hero-img-2');
     if (!img1 || !img2) return;
-
     let images = [];
     if (SETTINGS.hero_image) images.push(SETTINGS.hero_image);
     PRODUCTS.forEach(p => { if(p.image && !images.includes(p.image)) images.push(p.image); });
-
     if (images.length === 0) images.push("https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80");
-
     images.forEach(src => { const img = new Image(); img.src = src; });
-
-    img1.src = images[0];
-    img1.classList.add('active');
-    
+    img1.src = images[0]; img1.classList.add('active');
     if (images.length <= 1) return;
-
-    let currentIndex = 0;
-    let isImg1Active = true;
-
+    let currentIndex = 0; let isImg1Active = true;
     HERO_SLIDER_INTERVAL = setInterval(() => {
         currentIndex = (currentIndex + 1) % images.length;
         const nextSrc = images[currentIndex];
-
-        if (isImg1Active) {
-            img2.src = nextSrc;
-            img2.classList.add('active');
-            img1.classList.remove('active');
-        } else {
-            img1.src = nextSrc;
-            img1.classList.add('active');
-            img2.classList.remove('active');
-        }
+        if (isImg1Active) { img2.src = nextSrc; img2.classList.add('active'); img1.classList.remove('active'); } 
+        else { img1.src = nextSrc; img1.classList.add('active'); img2.classList.remove('active'); }
         isImg1Active = !isImg1Active;
-        
     }, 3000); 
 }
 
@@ -310,11 +268,7 @@ function viewHome(){
         ${CATEGORIES.map(c => `
           <a href="#/best-sellers" class="cat-tile">
             <img src="${c.image}" alt="${c.name}">
-            <div class="cat-content">
-              <h3>${c.name}</h3>
-              <p>${c.blurb}</p>
-              <span>Shop Picks →</span>
-            </div>
+            <div class="cat-content"><h3>${c.name}</h3><p>${c.blurb}</p><span>Shop Picks →</span></div>
           </a>
         `).join('')}
       </div>
@@ -334,16 +288,17 @@ function viewHome(){
     <div class="container">
       <div class="section-head"><span class="eyebrow">From The Blog</span><h2>Guides &amp; Reviews</h2></div>
       <div class="grid grid-3">
-        ${POSTS.map(p => `
-          <div class="blog-card">
+        ${POSTS.map(p => {
+          const slug = encodeURIComponent(p.title.toLowerCase().replace(/ /g, '-'));
+          return `<a href="#/blog/${slug}" class="blog-card">
             <div class="blog-img"><img src="${p.image}" alt="${p.title}"></div>
             <div class="blog-body">
               <span style="font-size:11px;font-weight:bold;color:var(--gold);text-transform:uppercase;">${p.category}</span>
               <h3 style="margin:0;font-size:1.2rem;">${p.title}</h3>
               <p style="font-size:13px;color:var(--muted);">${p.excerpt}</p>
             </div>
-          </div>
-        `).join('')}
+          </a>`;
+        }).join('')}
       </div>
     </div>
   </section>`;
@@ -352,20 +307,13 @@ function viewHome(){
 function viewSingleProduct(slug) {
   const productName = decodeURIComponent(slug).replace(/-/g, ' ').toLowerCase();
   const product = PRODUCTS.find(p => p.name.toLowerCase() === productName || p.name.toLowerCase().replace(/ /g, '-') === decodeURIComponent(slug).toLowerCase());
-
-  if (!product) {
-    return `<section class="section" style="min-height:60vh;"><div class="container"><h1>Product not found</h1><a href="#/home" class="btn-amazon" style="width:auto; padding:10px 20px;">Back to Home</a></div></section>`;
-  }
-
+  if (!product) return `<section class="section" style="min-height:60vh;"><div class="container"><h1>Product not found</h1><a href="#/home" class="btn-amazon" style="width:auto; padding:10px 20px;">Back to Home</a></div></section>`;
   return `
   <section class="section" style="background:var(--cream); min-height:80vh; padding-top: 40px;">
     <div class="container">
-      <!-- Go Back button will use browser history to return to the exact page -->
       <a href="javascript:history.back()" style="display:inline-block; margin-bottom:15px; font-weight:bold; color:var(--muted);">← Go Back</a>
       <div class="single-product-container">
-        <div class="sp-image">
-          <img src="${product.image || DEFAULT_PRODUCT_IMG}" alt="${product.name}">
-        </div>
+        <div class="sp-image"><img src="${product.image || DEFAULT_PRODUCT_IMG}" alt="${product.name}"></div>
         <div class="sp-info">
           <span class="eyebrow">Dansy Mart Pick</span>
           <h1>${product.name}</h1>
@@ -374,6 +322,27 @@ function viewSingleProduct(slug) {
           <p class="sp-desc">${product.description || 'No description available for this product.'}</p>
           <a class="btn-amazon sp-btn" href="${getAffiliateLink(product.link)}" target="_blank">View on Amazon →</a>
         </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+// NAYA: Blog Single View
+function viewSingleBlog(slug) {
+  const postTitle = decodeURIComponent(slug).replace(/-/g, ' ').toLowerCase();
+  const post = POSTS.find(p => p.title.toLowerCase() === postTitle || p.title.toLowerCase().replace(/ /g, '-') === decodeURIComponent(slug).toLowerCase());
+  
+  if (!post) return `<section class="section" style="min-height:60vh;"><div class="container"><h1>Article not found</h1><a href="#/blog" class="btn-amazon" style="width:auto; padding:10px 20px;">Back to Blog</a></div></section>`;
+  
+  return `
+  <section class="section" style="background:var(--cream); min-height:80vh; padding-top: 40px;">
+    <div class="container">
+      <a href="javascript:history.back()" style="display:inline-block; margin-bottom:20px; font-weight:bold; color:var(--muted);">← Back to Articles</a>
+      <div class="single-blog-container">
+        <span class="sb-meta">${post.category}</span>
+        <h1 class="sb-title">${post.title}</h1>
+        <img src="${post.image}" alt="${post.title}" class="sb-image">
+        <div class="sb-content">${post.content || 'Full article coming soon...'}</div>
       </div>
     </div>
   </section>`;
@@ -388,7 +357,6 @@ function viewList(title, basePath){
   return `<section class="page-head"><h1>${title}</h1></section><section class="section"><div class="container"><div class="search-container">${searchSvg}<input type="text" id="searchInput" class="search-input" placeholder="Search products..." value="${SEARCH_QUERY}" onkeyup="handleSearch(this.value)"></div><div class="grid grid-4">${paginated.map(p => productCard(p)).join('')}</div>${renderPagination(filtered.length, basePath)}</div></section>`; 
 }
 
-// NAYA ROUTER: URL se Page Number uthata hai
 function router(){
   const raw = location.hash.replace(/^#\/?/, '') || 'home';
   const parts = raw.split('/');
@@ -397,48 +365,39 @@ function router(){
 
   let html = '';
 
-  if(pageName === 'home') {
-      CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1;
-      html = viewHome();
-  }
-  else if(pageName === 'best-sellers') {
-      CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1;
-      html = viewList('Best Sellers', 'best-sellers');
-  }
-  else if(pageName === 'budget-picks') {
-      CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1;
-      html = viewList('Budget Picks', 'budget-picks');
-  }
-  else if(pageName === 'categories') {
-      CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1;
-      html = viewList('All Categories', 'categories');
-  }
+  if(pageName === 'home') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewHome(); }
+  else if(pageName === 'best-sellers') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewList('Best Sellers', 'best-sellers'); }
+  else if(pageName === 'budget-picks') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewList('Budget Picks', 'budget-picks'); }
+  else if(pageName === 'categories') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewList('All Categories', 'categories'); }
   else if(pageName === 'about') html = viewAbout();
   else if(pageName === 'privacy') html = viewPrivacy();
-  else if(pageName === 'blog') html = `<section class="page-head"><h1>The Blog</h1></section><section class="section"><div class="container"><div class="grid grid-3">${POSTS.map(p => `<div class="blog-card"><div class="blog-img"><img src="${p.image}"></div><div class="blog-body"><h3>${p.title}</h3><p>${p.excerpt}</p></div></div>`).join('')}</div></div></section>`;
-  else if(pageName === 'product') {
-      html = viewSingleProduct(pageParam);
+  else if(pageName === 'blog') {
+      if (pageParam) { html = viewSingleBlog(pageParam); } 
+      else { html = `<section class="page-head"><h1>Guides & Reviews</h1></section><section class="section"><div class="container"><div class="grid grid-3">${POSTS.map(p => {
+          const slug = encodeURIComponent(p.title.toLowerCase().replace(/ /g, '-'));
+          return `<a href="#/blog/${slug}" class="blog-card">
+            <div class="blog-img"><img src="${p.image}" alt="${p.title}"></div>
+            <div class="blog-body">
+              <span style="font-size:11px;font-weight:bold;color:var(--gold);text-transform:uppercase;">${p.category}</span>
+              <h3 style="margin:0;font-size:1.2rem;">${p.title}</h3>
+              <p style="font-size:13px;color:var(--muted);">${p.excerpt}</p>
+            </div>
+          </a>`;
+        }).join('')}</div></div></section>`; }
   }
-  else {
-      CURRENT_PAGE = 1;
-      html = viewHome();
-  }
+  else if(pageName === 'product') html = viewSingleProduct(pageParam);
+  else { CURRENT_PAGE = 1; html = viewHome(); }
   
   document.getElementById('app').innerHTML = html;
 
-  // Scroll Logic
-  if (pageName === 'product') {
-      const productContainer = document.querySelector('.single-product-container');
-      if (productContainer) {
+  if (pageName === 'product' || (pageName === 'blog' && pageParam)) {
+      const container = document.querySelector('.single-product-container') || document.querySelector('.single-blog-container');
+      if (container) {
           const yOffset = -80; 
-          const y = productContainer.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          const y = container.getBoundingClientRect().top + window.pageYOffset + yOffset;
           window.scrollTo({ top: y, behavior: 'instant' });
-      } else {
-          window.scrollTo({ top: 0, behavior: 'instant' });
-      }
-  } else {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-  }
+      } else { window.scrollTo({ top: 0, behavior: 'instant' }); }
+  } else { window.scrollTo({ top: 0, behavior: 'instant' }); }
 
   if (pageName === 'home') { startHeroSlider(); } 
   else { if (HERO_SLIDER_INTERVAL) clearInterval(HERO_SLIDER_INTERVAL); }
@@ -447,17 +406,8 @@ function router(){
 function handleSearch(val) {
     SEARCH_QUERY = val;
     const currentHash = location.hash.replace(/^#\/?/, '').split('/')[0] || 'home';
-    const expectedHash = `#/${currentHash}`;
-
-    // Agar aap page 2 par hain aur search kar rahe hain, toh URL ko page 1 par reset karein
-    if (location.hash !== expectedHash) {
-        location.hash = expectedHash; 
-    } else {
-        CURRENT_PAGE = 1;
-        router(); 
-    }
-
-    // Input field ka focus wapas laayen taake typing jari rahe
+    if (location.hash !== `#/${currentHash}`) { location.hash = `#/${currentHash}`; } 
+    else { CURRENT_PAGE = 1; router(); }
     setTimeout(() => {
         const newInput = document.getElementById('searchInput');
         if(newInput) { newInput.focus(); newInput.setSelectionRange(val.length, val.length); }
@@ -466,7 +416,6 @@ function handleSearch(val) {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();
-
   Promise.all([
     fetch('/products.json').then(r => r.json()).catch(() => ({products: []})),
     fetch('/categories.json').then(r => r.json()).catch(() => ({categories: []})),
