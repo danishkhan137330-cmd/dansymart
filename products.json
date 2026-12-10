@@ -4,7 +4,7 @@
       "name": "OLAPLEX N°.7 Bonding Hair Oil | High Shine, 30 mL",
       "description": "A highly concentrated, weightless styling oil for every hair type. Just 2-3 drops boost shine and softness instantly, strengthen to reduce breakage, and control frizz and flyaways for sleek, healthy-looking styles.",
       "price": "16.98",
-      "image": "/images/Olaplex No.7 Golden Bonding Oil Ad.png",
+      "image": "/images/OLAPLEX No.7 Bonding Oil Ad.webp",
       "link": "https://link.amazon/B0akq3IZN"
     },
     {
@@ -362,6 +362,13 @@
       "price": "17.95",
       "image": "/images/Aveeno Skin Relief Spa Advertisement.png",
       "link": "https://link.amazon/B0gKrPa6C"
+    },
+    {
+      "name": "BSSET Textured & Hold Duo for Men - Sea Salt Spray 250ml + Pomade 100ml",
+      "description": "Spray for Texture, Pomade for Medium Hold, Matte or Wet Look, Zero Grease, Two-Step Routine, For Straight and Wavy Hair",
+      "price": "19.87",
+      "image": "/images/BSSET Sea Salt Haircare Ad.png",
+      "link": "https://link.amazon/B0d9VmyEH"
     }
   ]
 }
