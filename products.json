@@ -411,6 +411,20 @@
       "price": "14.99",
       "image": "/images/Beauty Blast Cosmetic Treats.png",
       "link": "https://link.amazon/B05klzMVF"
+    },
+    {
+      "name": "BIODANCE Collagen Peptide Hydrogel Under Eye Patches. 60 Counts",
+      "description": "[Deep Absorption with Advanced Hydrogel] - Eye Masks for Dark Circles, Puffy Eyes and Fine Lines | Eye Bags & Wrinkles",
+      "price": "18.90",
+      "image": "/images/Biodance Collagen Eye Patch Glow.png",
+      "link": "https://link.amazon/B01g2YX1J"
+    },
+    {
+      "name": "RoC Derm Correxion Firming Retinol Serum Stick, 30 g",
+      "description": "Anti-Ageing Skincare for Face & Neck, with Anti-Oxidants & THPE, Helps Reduce the Appearance of Fine Lines",
+      "price": "24.89",
+      "image": "/images/Gemini_Generated_Image_4j3gcf4j3gcf4j3g.jpeg",
+      "link": "https://link.amazon/B089lIZxe"
     }
   ]
 }
