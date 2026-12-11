@@ -57,7 +57,7 @@ content:
           - {name: title, label: Title, type: string}
           - {name: category, label: Category, type: string}
           - {name: excerpt, label: Short Excerpt, type: string}
-          - {name: content, label: Full Article Text, type: text} # YEH NAYA ADD HUA HAI
+          - {name: content, label: Full Article Text, type: text}
           - {name: image, label: Post Image, type: image}
 
   - name: settings
