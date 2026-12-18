@@ -75,12 +75,12 @@
 
 <header class="site-header">
   <div class="container nav">
-    <a class="logo" href="/home">
+    <a class="logo" href="/">
       <img src="/logo.png" alt="Dansy Mart" style="height:40px; width:auto; border-radius:8px;">
       Dansy<em>Mart</em>
     </a>
     <nav class="nav-links">
-      <a href="/home">Home</a>
+      <a href="/">Home</a>
       <a href="/categories">Categories</a>
       <a href="/best-sellers">Best Sellers</a>
       <a href="/budget-picks">Budget Picks</a>
@@ -108,7 +108,7 @@
     </div>
     <div class="footer-col">
       <h4>Site</h4>
-      <a href="/home">Home</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/privacy">Privacy Policy</a>
+      <a href="/">Home</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/privacy">Privacy Policy</a>
     </div>
   </div>
   <div class="container footer-bottom">
@@ -123,7 +123,6 @@ const $ = (sel) => document.querySelector(sel);
 function money(n){ if (!n) return '£0.00'; let val = parseFloat(String(n).replace(/[^0-9.]/g, '')); return isNaN(val) ? '£0.00' : '£' + val.toFixed(2); }
 function getAffiliateLink(url) { if (!url) return '#'; if (url.includes('tag=')) return url; return url + (url.includes('?') ? '&' : '?') + 'tag=' + AMAZON_TAG; }
 
-// CLEAN SLUG HELPERS
 function toSlug(text) {
   return text.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-');
 }
@@ -154,20 +153,22 @@ const ITEMS_PER_PAGE = 16;
 const DEFAULT_PRODUCT_IMG = "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80";
 const searchSvg = `<svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`;
 
-function updatePageMeta(title) {
+function updatePageMeta(title, canonicalPath) {
   document.title = title || 'Dansy Mart | UK Beauty Products & Hair Styling Finds';
   const canonical = document.getElementById('canonicalLink');
-  if (canonical) canonical.href = 'https://dansymart.co.uk' + (location.pathname === '/' ? '/' : location.pathname);
+  if (canonical) {
+    const path = canonicalPath !== undefined ? canonicalPath : (location.pathname === '/' ? '/' : location.pathname);
+    canonical.href = 'https://dansymart.co.uk' + path;
+  }
 }
 
-// AUTO CATEGORIZATION
 function getAutoCategory(title) {
   const t = title.toLowerCase();
   if (t.includes('dryer') || t.includes('straightener') || t.includes('iron') || t.includes('hot brush') || t.includes('styling tool') || t.includes('curling wand')) return 'Hair Styling Tools';
   if (t.includes('heatless') || t.includes('ribbon') || t.includes('scrunchie') || t.includes('claw clip') || t.includes('flexi rod') || t.includes('hair roller')) return 'Heatless Curlers';
   if (t.includes('makeup') || t.includes('lipstick') || t.includes('foundation') || t.includes('sponge') || t.includes('palette') || t.includes('mascara') || t.includes('eyeliner')) return 'Makeup & Brushes';
   if (t.includes('brush') || t.includes('blender')) return 'Makeup & Brushes';
-  if (t.includes('serum') || t.includes('cream') || t.includes('oil') || t.includes('cleanser') || t.includes('skincare') || t.includes('moisturizer') || t.includes('lotion') || t.includes('mask')) return 'Skincare & Beauty';
+  if (t.includes('serum') || t.includes('cream') || t.includes('oil') || t.includes('cleanser') || t.includes('skincare') || t.includes('moisturizer') || t.includes('moisturiser') || t.includes('lotion') || t.includes('mask')) return 'Skincare & Beauty';
   if (t.includes('organizer') || t.includes('organiser') || t.includes('case') || t.includes('storage') || t.includes('tray') || t.includes('drawer') || t.includes('bag')) return 'Storage & Organisers';
   return 'Beauty Pick';
 }
@@ -261,7 +262,7 @@ function startHeroSlider() {
 }
 
 function viewHome(){
-  updatePageMeta('Dansy Mart | UK Beauty Products & Hair Styling Finds');
+  updatePageMeta('Dansy Mart | UK Beauty Products & Hair Styling Finds', CURRENT_PAGE > 1 ? '/home/' + CURRENT_PAGE : '/');
   const filtered = getFilteredProducts();
   const paginated = getPaginatedProducts(filtered);
   const defaultHero = "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&q=80";
@@ -341,9 +342,9 @@ function viewHome(){
 
 function viewSingleProduct(slug) {
   const product = PRODUCTS.find(p => matchesSlug(p.name, slug));
-  if (!product) return `<section class="section" style="min-height:60vh;"><div class="container"><h1>Product not found</h1><a href="/home" class="btn-amazon" style="width:auto;padding:10px 20px;">Back to Home</a></div></section>`;
-  updatePageMeta(`${product.name} | Dansy Mart UK Review`);
+  if (!product) return `<section class="section" style="min-height:60vh;"><div class="container"><h1>Product not found</h1><a href="/" class="btn-amazon" style="width:auto;padding:10px 20px;">Back to Home</a></div></section>`;
   const displayCategory = getAutoCategory(product.name);
+  updatePageMeta(`${product.name} | Dansy Mart UK Review`, '/product/' + toSlug(product.name));
   return `
   <section class="section" style="background:var(--cream);min-height:80vh;padding-top:40px;">
     <div class="container">
@@ -366,7 +367,10 @@ function viewSingleProduct(slug) {
 function viewSingleBlog(slug) {
   const post = POSTS.find(p => matchesSlug(p.title, slug));
   if (!post) return `<section class="section" style="min-height:60vh;"><div class="container"><h1>Article not found</h1><a href="/blog" class="btn-amazon" style="width:auto;padding:10px 20px;">Back to Blog</a></div></section>`;
-  updatePageMeta(`${post.title} | Dansy Mart UK Guide`);
+  updatePageMeta(`${post.title} | Dansy Mart UK Guide`, '/blog/' + toSlug(post.title));
+  const cleanContent = (post.content || 'Full article coming soon...')
+    .replace(/https:\/\/dansymart\.co\.uk\/#\//g, 'https://dansymart.co.uk/')
+    .replace(/href="#\//g, 'href="/');
   return `
   <section class="section" style="background:var(--cream);min-height:80vh;padding-top:40px;">
     <div class="container">
@@ -375,36 +379,37 @@ function viewSingleBlog(slug) {
         <span class="sb-meta">${post.category}</span>
         <h1 class="sb-title">${post.title}</h1>
         <img src="${post.image}" alt="${post.title}" class="sb-image">
-        <div class="sb-content">${post.content || 'Full article coming soon...'}</div>
+        <div class="sb-content">${cleanContent}</div>
       </div>
     </div>
   </section>`;
 }
 
-function viewAbout(){ updatePageMeta('About Dansy Mart | UK Beauty Finds'); return `<section class="section" style="min-height:60vh;"><div class="container"><div class="prose"><h1>About Dansy Mart</h1><p>${SETTINGS.about_text.replace(/\n/g, '<br>')}</p></div></div></section>`; }
-function viewPrivacy(){ updatePageMeta(`${PRIVACY.title} | Dansy Mart`); return `<section class="section" style="min-height:60vh;"><div class="container"><div class="prose"><h1>${PRIVACY.title}</h1><p>${PRIVACY.content.replace(/\n/g, '<br>')}</p></div></div></section>`; }
+function viewAbout(){ updatePageMeta('About Dansy Mart | UK Beauty Finds', '/about'); return `<section class="section" style="min-height:60vh;"><div class="container"><div class="prose"><h1>About Dansy Mart</h1><p>${SETTINGS.about_text.replace(/\n/g, '<br>')}</p></div></div></section>`; }
+function viewPrivacy(){ updatePageMeta(`${PRIVACY.title} | Dansy Mart`, '/privacy'); return `<section class="section" style="min-height:60vh;"><div class="container"><div class="prose"><h1>${PRIVACY.title}</h1><p>${PRIVACY.content.replace(/\n/g, '<br>')}</p></div></div></section>`; }
 
 function viewCategoryList(categorySlug, displayTitle) {
-  updatePageMeta(`${displayTitle} | Dansy Mart UK`);
-  const searchCategory = categorySlug.replace(/-/g, ' ').replace(/and/g, '&').toLowerCase();
+  updatePageMeta(`${displayTitle} | Dansy Mart UK`, '/category/' + categorySlug + (CURRENT_PAGE > 1 ? '/' + CURRENT_PAGE : ''));
+  const searchCategory = categorySlug.replace(/-/g, ' ').replace(/\band\b/g, '&').toLowerCase();
   const filtered = getFilteredProducts(searchCategory);
   const paginated = getPaginatedProducts(filtered);
   return `<section class="page-head"><h1>${displayTitle}</h1></section><section class="section"><div class="container"><div class="search-container">${searchSvg}<input type="text" id="searchInput" class="search-input" placeholder="Search in ${displayTitle}..." value="${SEARCH_QUERY}" onkeyup="handleSearch(this.value)"></div>${filtered.length > 0 ? `<div class="grid grid-4">${paginated.map(p => productCard(p)).join('')}</div>${renderPagination(filtered.length, 'category/' + categorySlug)}` : `<p style="text-align:center;padding:50px;">No products found in this category yet. Check back soon!</p>`}</div></section>`;
 }
 
-function viewList(title, basePath){
-  updatePageMeta(`${title} | Dansy Mart UK`);
-  const filtered = getFilteredProducts();
+function viewList(title, basePath, filterFn){
+  updatePageMeta(`${title} | Dansy Mart UK`, '/' + basePath + (CURRENT_PAGE > 1 ? '/' + CURRENT_PAGE : ''));
+  let filtered = getFilteredProducts();
+  if (filterFn) filtered = filtered.filter(filterFn);
   const paginated = getPaginatedProducts(filtered);
   return `<section class="page-head"><h1>${title}</h1></section><section class="section"><div class="container"><div class="search-container">${searchSvg}<input type="text" id="searchInput" class="search-input" placeholder="Search products..." value="${SEARCH_QUERY}" onkeyup="handleSearch(this.value)"></div><div class="grid grid-4">${paginated.map(p => productCard(p)).join('')}</div>${renderPagination(filtered.length, basePath)}</div></section>`;
 }
 
 function router(){
-  let raw = location.pathname.replace(/^\/+|\/+$/g, '');
-  if (raw === 'index.html') {
-    history.replaceState(null, '', '/');
-    raw = '';
+  if (location.pathname.endsWith('/index.html')) {
+    const clean = '/' + (location.hash.startsWith('#/') ? location.hash.replace(/^#\/?/, '') : '');
+    history.replaceState(null, '', clean || '/');
   }
+  let raw = location.pathname.replace(/^\/+|\/+$/g, '');
   if (!raw && location.hash && location.hash.startsWith('#/')) {
     raw = location.hash.replace(/^#\/?/, '');
     history.replaceState(null, '', '/' + raw);
@@ -415,13 +420,13 @@ function router(){
   const pageParam2 = parts[2];
   let html = '';
 
-  if (pageName === 'home') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewHome(); }
-  else if (pageName === 'best-sellers') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewList('Best Sellers', 'best-sellers'); }
-  else if (pageName === 'budget-picks') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewList('Budget Picks', 'budget-picks'); }
-  else if (pageName === 'categories') { CURRENT_PAGE = pageParam ? parseInt(pageParam) : 1; html = viewList('All Categories', 'categories'); }
+  if (pageName === 'home') { CURRENT_PAGE = pageParam ? parseInt(pageParam) || 1 : 1; html = viewHome(); }
+  else if (pageName === 'best-sellers') { CURRENT_PAGE = pageParam ? parseInt(pageParam) || 1 : 1; html = viewList('Best Sellers', 'best-sellers'); }
+  else if (pageName === 'budget-picks') { CURRENT_PAGE = pageParam ? parseInt(pageParam) || 1 : 1; html = viewList('Budget Picks', 'budget-picks', p => parseFloat(String(p.price).replace(/[^0-9.]/g, '')) <= 20); }
+  else if (pageName === 'categories') { CURRENT_PAGE = pageParam ? parseInt(pageParam) || 1 : 1; html = viewList('All Categories', 'categories'); }
   else if (pageName === 'category') {
-    CURRENT_PAGE = pageParam2 ? parseInt(pageParam2) : 1;
-    const displayTitle = pageParam.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()).replace('And', '&');
+    CURRENT_PAGE = pageParam2 ? parseInt(pageParam2) || 1 : 1;
+    const displayTitle = pageParam.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()).replace(/\bAnd\b/g, '&');
     html = viewCategoryList(pageParam, displayTitle);
   }
   else if (pageName === 'about') html = viewAbout();
@@ -429,7 +434,7 @@ function router(){
   else if (pageName === 'blog') {
     if (pageParam) { html = viewSingleBlog(pageParam); }
     else {
-      updatePageMeta('Beauty & Hair Guides UK | Dansy Mart Blog');
+      updatePageMeta('Beauty & Hair Guides UK | Dansy Mart Blog', '/blog');
       html = `<section class="page-head"><h1>Guides & Reviews</h1></section><section class="section"><div class="container"><div class="grid grid-3">${POSTS.map(p => {
         const bSlug = toSlug(p.title);
         return `<a href="/blog/${bSlug}" class="blog-card">
@@ -479,9 +484,24 @@ function handleSearch(val) {
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a');
   if (!link) return;
-  const href = link.getAttribute('href');
+  let href = link.getAttribute('href');
   if (!href) return;
-  if (link.target === '_blank' || link.hasAttribute('download') || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('javascript:')) return;
+  if (link.target === '_blank' || link.hasAttribute('download')) return;
+  if (href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
+
+  const origin = location.origin;
+  if (href.startsWith(origin + '/#/')) {
+    href = '/' + href.slice((origin + '/#/').length);
+  } else if (href === origin + '/#') {
+    href = '/';
+  } else if (href.startsWith(origin + '/')) {
+    href = href.slice(origin.length);
+  } else if (href.startsWith('#/')) {
+    href = '/' + href.slice(2);
+  } else if (href.startsWith('http')) {
+    return;
+  }
+
   if (href.startsWith('/')) {
     e.preventDefault();
     history.pushState({}, '', href);
